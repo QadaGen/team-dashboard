@@ -459,6 +459,12 @@
     color: var(--wait);
     font-weight: 600;
   }
+  .group-label-muted {
+    color: var(--muted);
+  }
+  .group-label-reject {
+    color: #b42318;
+  }
   .queue {
     padding: 14px 14px 16px;
   }
@@ -479,6 +485,17 @@
     gap: 4px;
     background: var(--wait-bg);
     color: var(--wait);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tag-reject {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fdecea;
+    color: #b42318;
     border-radius: 999px;
     padding: 2px 8px;
     font-size: 11px;
@@ -551,6 +568,30 @@
     margin-top: 4px;
     font-size: 12px;
     color: var(--muted);
+  }
+  .decision {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e8b4b4;
+    background: #fdecea;
+  }
+  .decision-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b42318;
+  }
+  .decision-lead {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .decision-body {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.55;
   }
   .notice {
     margin-top: 10px;
@@ -817,7 +858,7 @@
         <p class="sub">数据截止 2026-11-26 19:37（Asia/Shanghai）。读不到的字段为「未知」。</p>
       </div>
       <div class="top-actions">
-        <span class="pill pill-wait">等你拍板 1</span>
+        <span class="pill">等你拍板 0</span>
         <span class="pill">用量重置 12月2日 14:49</span>
         <button type="button" class="btn-reset" id="reset-btn">重置视图</button>
       </div>
@@ -829,9 +870,9 @@
           <div class="metric-icon icon-wait" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
           </div>
-          <div class="metric-value">1</div>
+          <div class="metric-value">0</div>
           <div class="metric-label">等你拍板</div>
-          <p class="metric-detail">确认可接触名单与利益冲突边界，才能启动最小验证</p>
+          <p class="metric-detail">当前没有待拍板事项。CJ 已于当日 22:19 正式拒绝启动最小验证。</p>
         </article>
         <article class="card metric">
           <div class="metric-icon icon-stuck" aria-hidden="true">
@@ -883,15 +924,16 @@
 
       <section class="next" aria-label="下一步">
         <h2>下一步</h2>
-        <p class="caption">按紧急程度排列。查看或确认不会对外发送或改职责。</p>
-        <div class="group-label">等你拍板 1</div>
+        <p class="caption">按紧急程度排列。查看仍可打开方案正文；此项已由 CJ 正式拒绝。</p>
+        <div class="group-label group-label-muted">等你拍板 0</div>
+        <div class="group-label group-label-reject">已拒绝 1</div>
         <article class="card queue">
           <div class="queue-head">
             <div class="queue-title">启动最小验证</div>
-            <span class="tag-wait">等你拍板</span>
+            <span class="tag-reject">已拒绝</span>
           </div>
-          <p class="queue-q">确认可接触名单与利益冲突边界，才能启动最小验证。【需求验证｜ISTP】未经确认不对外联系。</p>
-          <p class="queue-wait">待确认，自 2026-11-26（Asia/Shanghai）起。</p>
+          <p class="queue-q">CJ 已于 2026-11-26 22:19（Asia/Shanghai）正式拒绝启动本轮最小验证。【需求验证｜ISTP】不得对外联系；选题假设卡和三条方向仍保留。</p>
+          <p class="queue-wait">此决定于当日稍后记入，晚于页头快照时间 19:37。</p>
           <button type="button" class="queue-entry" id="btn-open-proposal" aria-controls="proposal-panel" aria-expanded="false">
             <div class="queue-entry-title">打开选题假设卡全文</div>
             <div class="queue-entry-meta">在本页展开正文。快照截至 2026-11-26（Asia/Shanghai）。</div>
@@ -900,13 +942,12 @@
           </button>
           <div class="queue-actions">
             <button type="button" class="btn" id="btn-view" aria-controls="proposal-panel" aria-expanded="false">查看</button>
-            <button type="button" class="btn btn-primary" id="btn-confirm" aria-pressed="false">确认</button>
-            <button type="button" class="btn btn-reject" id="btn-reject" aria-pressed="false">拒绝</button>
           </div>
-          <div class="choice" id="queue-choice" hidden>
-            <div class="choice-record" id="queue-choice-label"></div>
-            <p class="choice-note">此操作不会真正发送或改职责。</p>
-          </div>
+          <section class="decision" aria-label="正式决定记录">
+            <div class="decision-kicker">正式决定记录</div>
+            <p class="decision-lead">CJ 已于 2026-11-26 22:19（Asia/Shanghai）正式拒绝启动本轮最小验证。</p>
+            <p class="decision-body">【需求验证｜ISTP】不得对外联系，不得开始约访、访谈或业务实验。在可接触名单与利益冲突边界得到新的确认之前，不得启动最小验证。选题假设卡（第一轮）仍保留，不因本决定作废。三条可行方向（A 制造业 AI 落地与运营、B 企业高管或运营的 AI 治理与转型、C 个人或小团队 AI 工作系统）仍并行保留，不因本决定锁定或取消。本决定只停止启动最小验证，不是对选题假设本身的否决，也不是选定另一条路线。</p>
+          </section>
           <div class="locate-tip" id="locate-notice" hidden></div>
 
           <section class="proposal-panel" id="proposal-panel" hidden>
@@ -1168,7 +1209,7 @@
     return best;
   }
   var OFFICE_SRC = "team-dashboard-office.png";
-  var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, choice: null, locate: null, proposalOpen: false };
+  var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, locate: null, proposalOpen: false };
 
   function isHighlighted(bot) {
     if (state.view === "problems") return bot.status === "waiting" || bot.status === "stuck";
@@ -1317,21 +1358,6 @@
     var board = document.getElementById("board");
     board.innerHTML = state.view === "org" ? renderOrg() : renderOffice();
     renderFacts();
-    var rec = document.getElementById("queue-choice");
-    var recLabel = document.getElementById("queue-choice-label");
-    var btnConfirm = document.getElementById("btn-confirm");
-    var btnReject = document.getElementById("btn-reject");
-    if (state.choice) {
-      rec.hidden = false;
-      recLabel.textContent = "已选择「" + state.choice + "」";
-      rec.className = "choice" + (state.choice === "拒绝" ? " choice-is-reject" : " choice-is-confirm");
-    } else {
-      rec.hidden = true;
-      recLabel.textContent = "";
-      rec.className = "choice";
-    }
-    btnConfirm.setAttribute("aria-pressed", state.choice === "确认" ? "true" : "false");
-    btnReject.setAttribute("aria-pressed", state.choice === "拒绝" ? "true" : "false");
     var locateEl = document.getElementById("locate-notice");
     if (state.locate) {
       locateEl.hidden = false;
@@ -1416,7 +1442,6 @@
     state.filter = "all";
     state.selectedId = "ceo";
     state.notice = null;
-    state.choice = null;
     state.locate = null;
     state.proposalOpen = false;
     render();
@@ -1437,16 +1462,6 @@
         wrap.hidden = wrap.getAttribute("data-ptab") !== tab;
       });
     });
-  });
-  document.getElementById("btn-confirm").addEventListener("click", function () {
-    state.choice = "确认";
-    state.notice = "此操作不会真正发送或改职责。";
-    render();
-  });
-  document.getElementById("btn-reject").addEventListener("click", function () {
-    state.choice = "拒绝";
-    state.notice = "此操作不会真正发送或改职责。";
-    render();
   });
   render();
 })();
