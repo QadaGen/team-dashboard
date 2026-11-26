@@ -100,7 +100,9 @@
   .tab:focus-visible,
   .chip:focus-visible,
   .btn:focus-visible,
-  .hotspot:focus-visible {
+  .hotspot:focus-visible,
+  .queue-entry:focus-visible,
+  .proposal-seg:focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
@@ -559,6 +561,241 @@
     font-size: 12px;
   }
   .notice[hidden] { display: none; }
+
+  .queue-entry {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid #e3e5ea;
+    border-radius: 10px;
+    background: #f5f6f8;
+    color: #4b5563;
+    text-align: left;
+    cursor: pointer;
+  }
+  .queue-entry:hover { background: #eef0f4; }
+  .queue-entry[aria-expanded="true"] {
+    border-color: #c9cce8;
+    background: #eef0fb;
+  }
+  .queue-entry-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .queue-entry-meta {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .queue-entry-path {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--faint);
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .btn[aria-expanded="true"] {
+    background: #eef0fb;
+    border-color: #c9cce8;
+    font-weight: 600;
+  }
+  .proposal-panel {
+    margin-top: 12px;
+    padding: 12px 12px 16px;
+    border: 1px solid #e3e5ea;
+    border-radius: 12px;
+    background: #fafafb;
+  }
+  .proposal-panel[hidden] { display: none; }
+  .proposal-panel h3 {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    line-height: 1.3;
+  }
+  .proposal-asof {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 10px;
+    line-height: 1.45;
+  }
+  .proposal-lead {
+    font-size: 13px;
+    color: var(--text);
+    margin: 0 0 12px;
+    line-height: 1.55;
+  }
+  .proposal-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 0 0 14px;
+    font-size: 12px;
+  }
+  .proposal-toc a { color: var(--focus); text-decoration: none; }
+  .proposal-toc a:hover { text-decoration: underline; }
+  .proposal-callout {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #eef0fb;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .proposal-callout strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .proposal-section { margin-top: 16px; }
+  .proposal-section h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .proposal-section > p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  .proposal-caption {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .proposal-segs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .proposal-seg {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .proposal-seg[aria-selected="true"] {
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .proposal-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px 4px;
+  }
+  .proposal-table-wrap[hidden] { display: none; }
+  .proposal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    line-height: 1.5;
+    min-width: 520px;
+    background: #fff;
+  }
+  .proposal-table th,
+  .proposal-table td {
+    border: 1px solid var(--line);
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-word;
+  }
+  .proposal-table thead th {
+    background: #f5f6f8;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .proposal-table tbody th {
+    font-weight: 600;
+    min-width: 72px;
+    background: #fcfcfd;
+  }
+  .proposal-props { margin: 0; }
+  .proposal-props > div {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .proposal-props > div:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .proposal-props dt {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 3px;
+  }
+  .proposal-props dd {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .proposal-list {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .proposal-list li { margin: 0 0 8px; }
+  .proposal-steps {
+    margin: 0 0 10px;
+    padding: 0;
+    list-style: none;
+    counter-reset: pstep;
+  }
+  .proposal-steps li {
+    counter-increment: pstep;
+    margin: 0 0 10px;
+    padding-left: 28px;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .proposal-steps li::before {
+    content: counter(pstep);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--btn);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .proposal-steps strong { display: block; margin-bottom: 2px; }
+  .proposal-sources {
+    margin: 0;
+    padding-left: 1.4em;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .proposal-sources li { margin: 0 0 8px; }
+  .proposal-sources a { color: var(--focus); word-break: break-all; }
+  .proposal-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .proposal-note a { color: var(--focus); word-break: break-all; }
+
   @media (max-width: 980px) {
     .shell {
       display: flex;
@@ -655,9 +892,14 @@
           </div>
           <p class="queue-q">确认可接触名单与利益冲突边界，才能启动最小验证。【需求验证｜ISTP】未经确认不对外联系。</p>
           <p class="queue-wait">待确认，自 2026-11-26（Asia/Shanghai）起。</p>
-          <div class="queue-path">/workspace/team-files/99-archive/1126-选题假设卡第一轮/选题研究-选题假设卡-v1.md</div>
+          <button type="button" class="queue-entry" id="btn-open-proposal" aria-controls="proposal-panel" aria-expanded="false">
+            <div class="queue-entry-title">打开选题假设卡全文</div>
+            <div class="queue-entry-meta">在本页展开正文。快照截至 2026-11-26（Asia/Shanghai）。</div>
+            <div class="queue-entry-path">存档索引：/workspace/team-files/99-archive/1126-选题假设卡第一轮/选题研究-选题假设卡-v1.md</div>
+            <div class="queue-entry-path">公开画布：https://cursor.com/canvas/store-0871feea-247d-45f9-ae15-0ab216ace5e7/fcd9eca1-878a-41a1-88ad-39e6efb251e2</div>
+          </button>
           <div class="queue-actions">
-            <button type="button" class="btn" id="btn-view">查看</button>
+            <button type="button" class="btn" id="btn-view" aria-controls="proposal-panel" aria-expanded="false">查看</button>
             <button type="button" class="btn btn-primary" id="btn-confirm" aria-pressed="false">确认</button>
             <button type="button" class="btn btn-reject" id="btn-reject" aria-pressed="false">拒绝</button>
           </div>
@@ -666,6 +908,152 @@
             <p class="choice-note">此操作不会真正发送或改职责。</p>
           </div>
           <div class="locate-tip" id="locate-notice" hidden></div>
+
+          <section class="proposal-panel" id="proposal-panel" hidden>
+            <h3>选题假设卡（第一轮）</h3>
+            <p class="proposal-asof">静态快照，资料截止日期：2026-11-26（Asia/Shanghai）。正文取自选题假设卡画布，本页不实时抓取。</p>
+            <p class="proposal-lead">比较制造业AI落地与运营、企业高管或运营的AI治理与转型、个人或小团队AI工作系统三条可行方向，给出本轮一条可证伪假设和建议的最小验证。供幕僚长与CJ审阅，不作为路线锁定。</p>
+            <nav class="proposal-toc" aria-label="本卡目录"><a href="#p-how-to-read">本卡怎么读</a><a href="#p-compare">三条方向比较</a><a href="#p-hypothesis">本轮假设</a><a href="#p-why-first">为何先验证这一条</a><a href="#p-validation">建议的最小验证</a><a href="#p-risks">主要风险与误判</a><a href="#p-unknowns">尚不确定或缺证据的点</a><a href="#p-sources">关键来源</a></nav>
+            <div class="proposal-callout">
+              <strong>本轮首优验证对象</strong>
+              先验证一条面向离散制造运营侧的“试点转运营”付费诊断，而不是先做工厂级AI产品，也不是先做通用的个人或小团队AI工作系统。原因是它更接近CJ已有的行业触点与信任资产，又比工厂级系统更容易在数周内用小样本证伪。A与C仍保留后续验证口。
+            </div>
+            <section class="proposal-section" id="p-how-to-read">
+              <h4>本卡怎么读</h4>
+              <p>本卡是选题研究岗第一轮公开资料比较的工作成果，供幕僚长与CJ审阅。它比较三条仍并行保留的可行方向，提出一条可验证、可证伪的选题假设，并建议由「需求验证」岗执行的最小验证。本卡不代替路线拍板，也不把任何一条方向锁定为必须只走的路。资料截止日期为2026年11月26日（亚洲/上海）。本轮未做需求访谈、未发起外部联络、未做业务实验。所有事实均来自本轮公开检索与页面核对；缺口直说缺口，不用推测填充。</p>
+            </section>
+            <section class="proposal-section" id="p-compare">
+              <h4>三条方向比较</h4>
+              <p class="proposal-caption">切换分组查看不同维度。表中只写本轮已核对的公开信号；无数据处已标明。</p>
+              <div class="proposal-segs" role="tablist" aria-label="比较维度"><button type="button" class="proposal-seg" role="tab" data-ptab="pay" aria-selected="true" aria-controls="proposal-table-pay">买家与付费</button><button type="button" class="proposal-seg" role="tab" data-ptab="cycle" aria-selected="false" aria-controls="proposal-table-cycle">周期与难度</button><button type="button" class="proposal-seg" role="tab" data-ptab="compete" aria-selected="false" aria-controls="proposal-table-compete">竞争与匹配</button><button type="button" class="proposal-seg" role="tab" data-ptab="verify" aria-selected="false" aria-controls="proposal-table-verify">验证与风险</button></div>
+              <div class="proposal-table-wrap" data-ptab="pay" id="proposal-table-pay">
+<table class="proposal-table">
+<thead><tr>
+<th>维度</th>
+<th>A 制造业AI落地与运营</th>
+<th>B 企业高管/运营的AI治理与转型</th>
+<th>C 个人或小团队AI工作系统</th>
+</tr></thead><tbody>
+<tr>
+<th>买家是谁</th>
+<td>规模以上工业企业，并明显按规模分化。长江商学院一季度：500人以上企业采用率15.5%，中型9.1%，小企业5.4%；设备制造业投入比例相对较高。</td>
+<td>企业高管、转型办公室、董事会/治理委员会，以及CIO/CDO等职能负责人。德勤与香港大学…2026指数基于内地及香港地区逾100位高管。央国企受政策与考核推动，但具体采购主体本轮未做招采统计。</td>
+<td>以个人职场使用者为主，企业批量部署为辅。智联招聘…2025年9月报告：文档撰写、专业查询、数据整理为高频场景。艾媒、甲子光年等用户调研也指向同样结构，但原报告全文本轮未稳定抓取，需复核。</td>
+</tr>
+<tr>
+<th>谁付钱</th>
+<td>企业技改、信息化或资本支出预算。一季度已产生AI支出的企业中，资金平均有57.2%投向AI硬件、38.8%用于开发/定制内部AI系统，AI订阅、服务与培训仅占3.5%。二季度硬件占比下降、内部系统占比上升，属于已采用者的加码，不是新用户爆发。</td>
+<td>企业咨询与AI专业服务预算。IDC《2025H2中国AI专业服务市场跟踪报告》：2025年下半年规模近20亿美元，全年超过30亿美元，按人民币口径为百亿级；基础设施集成仍是最大板块，平台与应用服务、管理与支持服务成为新增长点。</td>
+<td>个人订阅或企业席位/配额采购。市面新闻描述两线并进：个人先行渗透，与企业统一部署并存。本轮未找到可核对的企业采购招标规模统计。</td>
+</tr>
+<tr>
+<th>付费意愿与价格带</th>
+<td>有公开支出区间，但缺买方对“顾问式诊断”的独立价格带。一季度：500人以下已支出企业中“2万—10万元”占42.6%；500人及以上企业中单笔“500万元以上”占21.3%。二季度：大企业在100万—500万元区间的投入占比从17.0%升至38.5%。《中国制造业AI场景应用白皮书（2026）》称SaaS化AI质检月费3000—20000元、1—4周上线，该书为场景学社编委会民间盘点，不是官方统计。多篇媒体转述长江商学院调研称“效果可量化时约83%企业愿为AI付费”，本轮未在作者署名原文中核对到该句，不作核心判据。</td>
+<td>尚未找到可核对的买方侧价格带调研。市场规模有IDC的专业服务口径，但单个治理/战略项目的典型报价、首单周期与续约率，本轮没有可独立验证的公开数据。不采用营销型价目页的自报报价作为市场价。</td>
+<td>有公开标价和用户调研区间，价格带偏低。智联招聘报告（2025-09-22发布，3112份有效样本）：56.1%愿为AI服务付费，23.4%已付费。中新经纬对同份报告的转述称，75.2%受访者愿为单个AI工具支付的单月费用在50元以下。飞书官网定价页：AI会员69元/月，Plus 138元/月。钉钉悟空官方定价页核对到算粒充值包：200粒9.8元、2000粒98元（页面标注最后更新2026-05-09）；会员月费完整标价本轮未在该页核对到。</td>
+</tr>
+</tbody></table></div>
+<div class="proposal-table-wrap" data-ptab="cycle" id="proposal-table-cycle" hidden>
+<table class="proposal-table">
+<thead><tr>
+<th>维度</th>
+<th>A 制造业AI落地与运营</th>
+<th>B 企业高管/运营的AI治理与转型</th>
+<th>C 个人或小团队AI工作系统</th>
+</tr></thead><tbody>
+<tr>
+<th>首单/试点周期</th>
+<td>分层清晰：中小企业单点（如视觉质检）可以是数周到数月；大企业百万级内部系统常跨数个季度。二季度调研把“显著改善”从41.7%回落至37.5%，作者解释为系统建设周期变长、效果释放滞后。第一财经2026-11-15报道：行业正从单点验证走向规模化复制，按效果付费被提及，但需要明确基线与验收标准。</td>
+<td>短周期诊断、高管工作坊在服务商自述中可以是数周；集团级转型陪跑通常是季度到年级。市场上有“2—4周治理冲刺”之类产品描述，但属于服务商自述，不能当成行业交付周期的独立统计。德勤/香港大学：规模化落地显著滞后于信心。</td>
+<td>从注册到可用的产品周期最短，通常以天或周计。验证付费与续费也比企业系统快。界面新闻指出，入口之争后，真正检验窗口在续费期。</td>
+</tr>
+<tr>
+<th>0到1的难度</th>
+<td>若做工厂级产品或系统集成，难度高：要跨OT/遗留设备、数据孤岛、安全责任与现场验收。一财经报道中，中控技术明确把安全边界和责任划清视为再向上走的约束。若只做轻量SaaS单点，难度低于全厂系统，但要面对已有视觉/平台厂商的商品化产品。</td>
+<td>做一份可交付的诊断与治理帧架，0到1难度中等，主要难在取信、品牌对照和把方案变成采购。做到“陪企业把AI用进核心流程并持续运营”，难度会明显上升，且容易滑向与巨头专业服务商同质化竞争。</td>
+<td>做出一个可用工作系统的技术门槛最低，最有利于锻炼从0到1技能。难的是在巨头入口已摆齐的市场里，证明有人愿意为差异点持续付费。</td>
+</tr>
+</tbody></table></div>
+<div class="proposal-table-wrap" data-ptab="compete" id="proposal-table-compete" hidden>
+<table class="proposal-table">
+<thead><tr>
+<th>维度</th>
+<th>A 制造业AI落地与运营</th>
+<th>B 企业高管/运营的AI治理与转型</th>
+<th>C 个人或小团队AI工作系统</th>
+</tr></thead><tbody>
+<tr>
+<th>竞争与拥挤</th>
+<td>头部和硬件/工业软件侧拥挤，轻量中间层被描述为稀缺。白皮书对167个案例的盘点：硬件AI占55.8%，传统工业软件38.6%，SaaS、微型服务商与平台服务商合计不足1%。已在卖的包括中控技术（公开谈MaaS/RaaS价值订阅）、卡奥斯、树根互联、宝信软件、能科科技及华为等平台商。公开统一标价尚未找到。“中间层稀缺”是该白皮书的供给结构描述，不是独立的市场份额审计。</td>
+<td>巨头层极拥挤。IDC点名的中国AI专业服务头部，主要是具备云、算力、基础设施、AI平台和大型政企服务能力的厂商（华为、百度、联想、新华三、浪潮、软通动力及运营商等）。国际和国内咨询机构也在卖AI就绪度、治理与转型陪跑。“能用工厂语言做轻量运营治理”是否真正稀缺，本轮没有独立市占率证据，只能作待验判断。</td>
+<td>极度拥挤且已高度商品化。界面新闻2026年报道：百度、阿里、腾讯、字节、金山办公在AI办公入口正面竞速；产品线在年内密集整合。通用对话助手、办公套件内嵌AI、浏览器扩展和桌面工作台都已有现成产品。差异化空间尚未被本轮公开资料证实为稳定空缺。</td>
+</tr>
+<tr>
+<th>与CJ经历的匹配</th>
+<td>与制造/动力总成、工厂运营、中德双跨的信任资产最接近。若走“把试点变成可运营机制”的诊断与陪跑，还能接上他已主导过的AI战略与治理经验。若直接做工控/视觉/预测性维护产品，则还需补产品工程与交付团队，匹配会下降一层。</td>
+<td>与他近期在企业内主导AI战略、实施路线图和治理体系设计的经历直接相关。若做泛化的集团级治理咨询，差异化不足，易与咨询巨头正面碰撞；若收窄到制造运营侧的治理与试点运营，匹配更实。</td>
+<td>与制造、工厂运营、中德双跨资产的直接匹配偏弱，除非收窄成“面向制造专业人士或小团队的工作系统”。对锻炼从0到1把东西做出来的能力有帮助，但对“在AI行业以已有经历立足”的差异化贡献有限。</td>
+</tr>
+<tr>
+<th>独立转型时的约束</th>
+<td>现职时间、利益冲突与客户近距离都是硬约束。验证对象必须是外部买家，不能把浩思动力内部项目当成近距离客户，也不宜以现职东家名义推介。若做工厂系统，还要额外面对交付资源与现场进驻时间。</td>
+<td>约束同样存在，且更容易被看成“在职高管外接咨询”。对象筛选、名义与时间安排要事先说清。若进入德欧客户，还要考虑欧盟AI法案对高风险系统的合规承诺，不能只卖“治理方案”。</td>
+<td>时间冲突相对较小，但若用现职企业数据或内部流程做示例，同样触及利益冲突与信息边界。产品走公众市场还可能触及对外提供生成式AI服务的备案、标识与内容安全义务。</td>
+</tr>
+</tbody></table></div>
+<div class="proposal-table-wrap" data-ptab="verify" id="proposal-table-verify" hidden>
+<table class="proposal-table">
+<thead><tr>
+<th>维度</th>
+<th>A 制造业AI落地与运营</th>
+<th>B 企业高管/运营的AI治理与转型</th>
+<th>C 个人或小团队AI工作系统</th>
+</tr></thead><tbody>
+<tr>
+<th>验证成本与可证伪性</th>
+<td>验证“能不能卖出一套工厂AI系统”，几周内很难看真伪，成本高、销售周期长。若收窄成“试点转运营的付费诊断”，则可用小样本访谈在数周内看出付费意向，可证伪性明显提高。</td>
+<td>验证成本中等，可证伪性较好：可以用一页服务说明和付费意向问题，在数周内看出有没有人愿意为诊断付费。主要风险是把“高管承认有痛点”误当成“愿为独立顾问付费”。</td>
+<td>验证最便宜、最快，几周内可做小范围获客与付费测试。误判风险是：有人愿意试用并不等于能做成一项事业；免费活跃也不等于有续费。</td>
+</tr>
+<tr>
+<th>主要风险与误判</th>
+<td>口径误判：工信部口径的规上制造业AI应用普及率超30%，与长江商学院口径的实际支出渗透约一成，不是同一件事。还有销售周期、OT安全责任、对平台/总集商的依赖，以及把灯塔工厂案例当成可复制的中小企业需求。德欧侧更谨慎：MHP/慕尼黑大学指标中，DACH地区在生产环境“部分或全面使用AI”为37%，中国为71%。</td>
+<td>把“治理与价值衡量碰到瓶颈”误当成“独立顾问必定有单”。高管可能已经被大所、云厂商或内部团队占领。监管（中国生成式AI办法、标识办法、伦理审查试行；欧盟AI法案主要义务于2026-08-02起适用）会推高需求，也会加高合规承诺成本。销售周期仍可能超出“几周验证”的期待。</td>
+<td>价格战、续费难、对平台入口与分发的依赖。麦肯锡2026全球调研：80%受访者称AI提高了个人效率，但能将AI归因为企业EBIT影响的比例为37%，与上一年基本持平。个人端感知不等于可持续的产品事业。</td>
+</tr>
+</tbody></table></div>
+            </section>
+            <section class="proposal-section" id="p-hypothesis">
+              <h4>本轮假设</h4>
+              <p>以下只是本轮的首优验证对象，不是宣布只走这一条路。它坐在A与B的交界：用制造运营语言，卖一项能把已有试点变成可验收、可问责运营节奏的短服务，而不先卖工厂级系统，也不先卖泛化的集团级转型规划。</p>
+              <dl class="proposal-props"><div><dt>面向谁</dt><dd>已经做过至少一轮AI试点、但尚未形成可验收、可问责运营节奏的中国离散制造业工厂运营负责人、制造/质量负责人或企业内AI推动者；汽车及动力总成、装备制造等相近工艺优先。不含浩思动力内部项目，也不以现职客户清单作近距离验证。</dd></div><div><dt>什么问题</dt><dd>试点已经发生，但场景优先级、ROI基线、验收口径和责任边界不清楚，项目停在“能演示、难进生产、难决定是否加码”。负责人难以向管理层证明该继续投入还是应停掉。</dd></div><div><dt>提供什么</dt><dd>一项可在2—4周内交付的付费诊断与90天运营纪律设计：把场景优先级、ROI基线、验收口径、责任边界和复盘节奏写清楚。不做工控或视觉系统集成，也不出一份集团级厚重转型规划。</dd></div><div><dt>为什么现在</dt><dd>2026年公开信号同时出现：应用普及率口径走高，但实际支出渗透仍约一成；已采用企业的投入在加码，“显著改善”评价却回落；规模化断层被反复指向组织、治理与价值衡量，而不是再缺一套通用模型。供给端是平台/总集商与咨询巨头的哑铃结构。中间这层“能用工厂语言把试点做成可运营机制”的轻服务是否有人买单，尚未被本团队验证。</dd></div><div><dt>何信号算成立</dt><dd>在8—12位符合画像的外部买家（不含现职东家及其内部项目）中，至少3人给出可执行的付费或采购下一步：明确预算口径、决策人与时间窗，或同意按测试价启动一次诊断。</dd></div><div><dt>何信号算被证伪</dt><dd>少于2人表现任何付费意向；或多数人只接受免费交流、表示内部可自行完成；或明确只愿买硬件/平台、不买顾问式诊断；或只能把现职企业内部项目当作第一客户。</dd></div></dl>
+            </section>
+            <section class="proposal-section" id="p-why-first">
+              <h4>为何先验证这一条</h4>
+              <p>先验证它，不是因为已经证明它是三条里最好的路，而是因为在“先建立从0到1的能力、暂不选死方向”的约束下，它更接近现有触点，且比工厂级产品更容易在数周内证伪。</p>
+              <ul class="proposal-list"><li>比A的工厂级产品更容易走到0到1：交付的是可打包的短服务，不是要跨OT集成的系统或硬件改造。</li><li>比C更接近CJ的信任资产与行业触点：制造与工厂运营、中德双跨、企业内AI战略与治理。C对锻炼产品能力有价值，但公开市场已被平台巨头占满，且个人付费价格带偏低。</li><li>验证更便宜、可证伪性更强：用小样本外部访谈就能看出是否有人愿为该诊断付费，不需先建工厂系统。</li><li>A的后续验证口：若访谈一致指向可复制的单点工具（如质检、设备运维的轻量SaaS），而不是顾问式诊断，则改验A。</li><li>C的后续验证口：若付费意向稳定落在个人或小团队工作系统，或只有收窄到制造专业人士的工作系统才有差异化，则改验C。</li></ul>
+            </section>
+            <section class="proposal-section" id="p-validation">
+              <h4>建议的最小验证</h4>
+              <p class="proposal-caption">仅建议，交「需求验证」岗执行。本轮不执行访谈、联络或实验。</p>
+              <ol class="proposal-steps"><li><strong>写清一页服务说明</strong>写明对象、两到四周交付物、不做什么（不做系统集成、不以浩思内部项目为样本）。用对方听得懂的工厂语言，不用咨询腔调。</li><li><strong>约8至12位外部对象做结构化访谈</strong>中国为主。若专业关系网可达，再补两到三位德欧制造或工业咨询背景的运营/AI负责人。不约现职东家的内部同事当成买家样本。先与CJ确认可接触名单与利益冲突边界。</li><li><strong>用两到三档测试价问付费意向</strong>让对方在“免费交流 /按测试价付费诊断 /不需要”中做选择，并询预算科目、决策人和时间窗。本轮未找到可核对的顾问式诊断市场价，测试价应由需求验证岗根据对方已披露的项目预算量级现场校准，不要事先宣布市场价。</li><li><strong>按事先标准判定，不扩成交付项目</strong>只记录意向与下一步，不在本轮承诺工厂系统或年度陪跑。预计耗时3至4周（含约访）。若两周内约不到8位外部对象，先报告样本不足，不降低标准把内部同事算进样本。</li></ol>
+              <p>判定口径与假设中的成立/证伪信号一致。若2人有付费意向但决策链或预算不清，视为假设被弱化，而不是成立。边界：不写代码产品、不对外群发、不以浩思名义或内部项目做验证。</p>
+            </section>
+            <section class="proposal-section" id="p-risks">
+              <h4>主要风险与误判</h4>
+              <ul class="proposal-list"><li>口径误判。工信部总工程师王卫明在2026-07-20国新办发布会称，规模以上制造业企业人工智能技术应用普及率超30%。长江商学院对全国两千余家规上工业企业的连续调研显示，实际发生AI支出的企业一季度为10.0%、二季度10.4%、三季度10.67%。两组数字不能直接对冲。</li><li>把“有痛点”当成“愿付费”。德勤与香港大学…2026指数：56%处于有限实施、仅能带来局部效益，仅有23%称实现可衡量财务影响，4%实现转型目标；9%的项目因隐性成本和业务中断出现负收益，近半数项目缺乏清晰成功指标。这证明缺口存在，不证明独立顾问能拿到单。</li><li>销售周期与在职约束。即使诊断本身只需数周，买家决策链仍可能拖延。现职时间、利益冲突与信息边界是硬约束；近距离验证不能写成浩思内部项目。</li><li>对平台、总集商和咨询巨头的依赖。A类项目常要接入已有工业软件与设备厂商；B类项目常要和巨头专业服务或内部数字团队共存。独立诊断可能被当成“进入主合同的前置话”，而不是独立商业。</li><li>监管与合规。中国仍适用《生成式人工智能服务管理暂行办法》；《人工智能生成合成内容标识办法》自2025-09-01施行；《人工智能科技伦理审查与服务办法（试行）》于2026年发布；网信办2026-11-20公告，截至10月31日累计已1245款生成式人工智能服务完成备案。欧盟AI法案主要规则自2026-08-02适用，附件I监管产品中嵌入的高风险AI义务至2028-08-02适用。监管会推高治理需求，也会提高对外服务的承诺成本。</li><li>跨境触点的不对称。MHP与慕尼黑大学《Industry 4.0 Barometer 2026》（2026-03-18，1206人）：中国企业在生产环境部分或全面使用AI为71%，DACH为37%；DACH中51%预期未来五年有显著或突破性影响，但愿意对新数字技术大额投资的仅29%。德欧买家是否愿为来自中国的独立顾问付费，本轮没有买方侧证据。</li></ul>
+            </section>
+            <section class="proposal-section" id="p-unknowns">
+              <h4>尚不确定或缺证据的点</h4>
+              <ul class="proposal-list"><li>顾问式AI诊断或治理咨询在中国离散制造业的买方价格带，尚未找到可核对的调研或订单样本。</li><li>“效果可量化时约83%企业愿为AI付费”仅见于对长江商学院调研的二手报道，本轮未在作者署名原文中核对到该句。</li><li>媒体转述IDC 2025年中国工业企业调研：应用大模型及智能体的企业比例从2024年9.6%升至2025年47.5%。本轮未读到IDC原始报告，不把该数字作为与长江商学院支出渗透直接对比的依据。</li><li>“中间层服务稀缺”主要来自场景学社白皮书对供给结构的盘点，不是独立的市场份额审计。</li><li>工业AI按效果付费的实际合同样本、验收口径与续费率，尚未找到可核对的公开订单数据。</li><li>德欧买家是否愿为来自中国的独立顾问付费，本轮没有买方侧证据。</li><li>招聘与采购招标中“制造业AI运营顾问”或“AI治理独立顾问”的需求规模，本轮未完成可量化统计。</li><li>CJ可实际动用的外部触点数量与利益冲突边界，公开资料无法判断，需需求验证岗在执行前与CJ确认。</li><li>艾媒、甲子光年等个人/办公AI用户调研的部分价格和画像数字，本轮未稳定抓取全文，卡上未将其作为核心判据。</li></ul>
+            </section>
+            <section class="proposal-section" id="p-sources">
+              <h4>关键来源</h4>
+              <p class="proposal-caption">日期为来源的发布或施行日期。资料截止日期：2026-11-26（Asia/Shanghai）。</p>
+              <ol class="proposal-sources"><li><a href="https://www.gov.cn/lianbo/fabu/202607/content_7076192.htm" target="_blank" rel="noopener noreferrer">国新办发布会：规上制造业企业AI技术应用普及率超30%</a> · 中国政府网 · 2026-07-20</li><li><a href="https://www.thepaper.cn/newsDetail_forward_33197608" target="_blank" rel="noopener noreferrer">长江商学院一季度调研：实体企业AI支出渗透约10.0%</a> · 澎湃新闻 · 2026-05-19</li><li><a href="https://www.thepaper.cn/newsDetail_forward_33767685" target="_blank" rel="noopener noreferrer">长江商学院二季度调研：采用率10.4%，大企业100万—500万元投入占比升至38.5%</a> · 澎湃新闻 · 2026-08-12</li><li><a href="https://opinion.caixin.com/2026-11-11/102503398.html" target="_blank" rel="noopener noreferrer">长江商学院三季度观察：AI投入覆盖率升至10.67%</a> · 财新 · 2026-11-11</li><li><a href="https://www.deloitte.com/cn/zh/services/consulting/perspectives/hku-and-deloitte-china-ai-adoption-index-2026.html" target="_blank" rel="noopener noreferrer">香港大学与德勤中国2026企业AI应用指数</a> · 德勤中国 · 2026</li><li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener noreferrer">The State of AI: Global Survey 2026</a> · McKinsey · 2026-08-25</li><li><a href="https://www.idc.com/resource-center/blog/%E4%B8%AD%E5%9B%BDai%E4%B8%93%E4%B8%9A%E6%9C%8D%E5%8A%A1%E5%B8%82%E5%9C%BA%E8%BF%9B%E5%85%A5%E7%BB%93%E6%9E%84%E6%80%A7%E5%A2%9E%E9%95%BF%E9%98%B6%E6%AE%B5%EF%BC%9A%E5%BA%94%E7%94%A8%E8%90%BD%E5%9C%B0/" target="_blank" rel="noopener noreferrer">2025H2中国AI专业服务市场跟踪：全年规模超过30亿美元</a> · IDC · 2026-06-15</li><li><a href="https://www.yicai.com/news/103441026.html" target="_blank" rel="noopener noreferrer">从单点验证走向规模化复制，工业AI进入商业化分化</a> · 第一财经 · 2026-11-15</li><li><a href="https://www.xingongye.cn/cms/Intelligent_manufacturing/1825.html" target="_blank" rel="noopener noreferrer">中国制造业AI场景应用白皮书（2026）案例盘点综述</a> · 新工业网 · 2026-07-01</li><li><a href="https://www.mhp.com/fileadmin/www.mhp.com/NEWS/pics/MHP_en_press_release_Industry_4.0_Barometer_2026.pdf" target="_blank" rel="noopener noreferrer">Industry 4.0 Barometer 2026</a> · MHP / LMU Munich · 2026-03-18</li><li><a href="https://s.cyol.com/articles/2025-09/22/content_5xnNNduM.html" target="_blank" rel="noopener noreferrer">职场“人机共生”演进情况调研报告</a> · 中国青年报（智联招聘） · 2025-09-22</li><li><a href="https://www.feishu.cn/service/ai?tab=personal" target="_blank" rel="noopener noreferrer">飞书AI个人会员定价页</a> · 飞书 · 本轮读取</li><li><a href="https://wukong.dingtalk.com/docs/quick-start/pricing-and-plans/" target="_blank" rel="noopener noreferrer">钉钉悟空套餐与定价</a> · 钉钉 · 2026-05-09</li><li><a href="https://www.jiemian.com/article/15281514.html" target="_blank" rel="noopener noreferrer">AI办公赛道正面竞速：续费期才是检验窗口</a> · 界面新闻 · 2026</li><li><a href="https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm" target="_blank" rel="noopener noreferrer">生成式人工智能服务已备案信息公告（2026年9—10月）</a> · 国家网信办 · 2026-11-20</li><li><a href="https://www.gov.cn/zhengce/zhengceku/202503/content_7014286.htm" target="_blank" rel="noopener noreferrer">人工智能生成合成内容标识办法</a> · 中国政府网 · 2025-09-01施行</li><li><a href="https://www.gov.cn/zhengce/202311/content_6917778.htm" target="_blank" rel="noopener noreferrer">生成式人工智能服务管理暂行办法</a> · 中国政府网 · 2023-08-15施行</li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline" target="_blank" rel="noopener noreferrer">Timeline for the Implementation of the EU AI Act</a> · European Commission · 含2026-08-02里程碑</li></ol>
+              <p class="proposal-note">补充核对说明：财新三季度文章正文部分口径受限，10.67%等要点另由新浪对财新稿的转述核对，见 <a href="https://www.sina.cn/news/detail/5364052089637400.html" target="_blank" rel="noopener noreferrer">https://www.sina.cn/news/detail/5364052089637400.html</a> 。德勤/香港大学指数本轮以德勤中国官网摘要为准，未下载到完整调研PDF。白皮书数字按新工业网综述与场景学社精读核对，该书于2026-06-27在无锡发布。</p>
+            </section>
+          </section>
         </article>
       </section>
     </div>
@@ -780,7 +1168,7 @@
     return best;
   }
   var OFFICE_SRC = "team-dashboard-office.png";
-  var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, choice: null, locate: null };
+  var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, choice: null, locate: null, proposalOpen: false };
 
   function isHighlighted(bot) {
     if (state.view === "problems") return bot.status === "waiting" || bot.status === "stuck";
@@ -953,6 +1341,51 @@
       locateEl.textContent = "";
     }
     bindOfficeImage();
+    syncProposalUI();
+  }
+
+  function syncProposalUI() {
+    var panel = document.getElementById("proposal-panel");
+    var open = !!state.proposalOpen;
+    if (panel) panel.hidden = !open;
+    var viewBtn = document.getElementById("btn-view");
+    if (viewBtn) {
+      viewBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      viewBtn.textContent = open ? "收起" : "查看";
+    }
+    var entry = document.getElementById("btn-open-proposal");
+    if (entry) entry.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function isNarrowViewport() {
+    return window.matchMedia("(max-width: 980px)").matches;
+  }
+
+  function showProposal(toggle) {
+    var willOpen = toggle ? !state.proposalOpen : true;
+    state.proposalOpen = willOpen;
+    if (willOpen) {
+      var item = QUEUE[0];
+      var seatId = queueSeatId(item);
+      state.view = "office";
+      if (filterHidesSeat(seatId, state.filter, state.view)) state.filter = "all";
+      state.selectedId = seatId;
+      state.notice = "已定位到" + locateTargetName(seatId);
+      state.locate = "已定位到" + locateTargetName(seatId);
+    }
+    render();
+    if (!willOpen) return;
+    if (isNarrowViewport()) {
+      var panel = document.getElementById("proposal-panel");
+      if (panel && panel.scrollIntoView) {
+        panel.scrollIntoView({ block: "start", behavior: "smooth" });
+      }
+    } else {
+      var seatEl = pickHotspot(queueSeatId(QUEUE[0]));
+      if (seatEl && seatEl.scrollIntoView) {
+        seatEl.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }
   }
 
   document.getElementById("board").addEventListener("click", function (e) {
@@ -985,21 +1418,25 @@
     state.notice = null;
     state.choice = null;
     state.locate = null;
+    state.proposalOpen = false;
     render();
   });
   document.getElementById("btn-view").addEventListener("click", function () {
-    var item = QUEUE[0];
-    var seatId = queueSeatId(item);
-    state.view = "office";
-    if (filterHidesSeat(seatId, state.filter, state.view)) state.filter = "all";
-    state.selectedId = seatId;
-    state.notice = "已定位到" + locateTargetName(seatId);
-    state.locate = "已定位到" + locateTargetName(seatId);
-    render();
-    var seatEl = pickHotspot(seatId);
-    if (seatEl && seatEl.scrollIntoView) {
-      seatEl.scrollIntoView({ block: "center", behavior: "smooth" });
-    }
+    showProposal(true);
+  });
+  document.getElementById("btn-open-proposal").addEventListener("click", function () {
+    showProposal(false);
+  });
+  document.querySelectorAll(".proposal-seg").forEach(function (seg) {
+    seg.addEventListener("click", function () {
+      var tab = seg.getAttribute("data-ptab");
+      document.querySelectorAll(".proposal-seg").forEach(function (s) {
+        s.setAttribute("aria-selected", s === seg ? "true" : "false");
+      });
+      document.querySelectorAll(".proposal-table-wrap").forEach(function (wrap) {
+        wrap.hidden = wrap.getAttribute("data-ptab") !== tab;
+      });
+    });
   });
   document.getElementById("btn-confirm").addEventListener("click", function () {
     state.choice = "确认";
