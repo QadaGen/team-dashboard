@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队管理看板</title>
+<style>
+  :root {
+    --bg: #f3f4f7;
+    --card: #ffffff;
+    --text: #1c1c1f;
+    --muted: #6b7280;
+    --faint: #9aa0aa;
+    --line: #eceef2;
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
+    --radius: 18px;
+    --wait: #c45c4a;
+    --wait-bg: #fdecea;
+    --wait-soft: #f8e8e4;
+    --work: #2f9d63;
+    --stuck: #d94848;
+    --idle: #8b919a;
+    --usage: #6d5ef5;
+    --usage-track: #ece9ff;
+    --focus: #5b5bd6;
+    --btn: #2a2a30;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p { margin: 0; }
+  .page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 22px 24px 32px;
+  }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .sub {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eceef3;
+    color: #4b5563;
+    font-size: 12px;
+    line-height: 1;
+    white-space: normal;
+  }
+  .pill-wait {
+    background: var(--wait-bg);
+    color: var(--wait);
+    font-weight: 600;
+  }
+  .btn-reset {
+    min-height: 32px;
+    padding: 5px 12px;
+    border: 1px solid #e3e5ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #374151;
+    font-size: 12px;
+  }
+  .btn-reset:hover { background: #f8f8fb; }
+  .btn-reset:focus-visible,
+  .tab:focus-visible,
+  .chip:focus-visible,
+  .btn:focus-visible,
+  .hotspot:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    grid-template-rows: auto auto;
+    gap: 16px;
+    align-items: start;
+  }
+  .metrics {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .usage {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .board-wrap {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .next {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(16, 24, 40, 0.03);
+  }
+  .metric {
+    padding: 16px 18px 18px;
+    min-width: 0;
+  }
+  .metric-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .metric-icon svg { width: 15px; height: 15px; display: block; }
+  .icon-wait { background: #f8e8e4; color: var(--wait); }
+  .icon-stuck { background: #fde8e8; color: var(--stuck); }
+  .icon-overdue { background: #eceff3; color: #6b7280; }
+  .metric-value {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .metric-label {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .metric-detail {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .usage {
+    padding: 16px 18px 18px;
+  }
+  .usage-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .usage-num {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--usage);
+  }
+  .usage-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--usage-track);
+    color: var(--usage);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+  .usage-icon svg { width: 15px; height: 15px; display: block; }
+  .usage-label {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .usage-bar {
+    margin-top: 12px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--usage-track);
+    overflow: hidden;
+  }
+  .usage-bar > span {
+    display: block;
+    width: 17.4%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--usage);
+  }
+  .usage-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tab {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .tab[aria-selected="true"] {
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 2px;
+  }
+  .chip[aria-pressed="true"] {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .dot-work { background: var(--work); }
+  .dot-wait { background: #e08a3a; }
+  .dot-stuck { background: var(--stuck); }
+  .dot-idle { background: var(--idle); }
+  .office {
+    position: relative;
+    width: 100%;
+    line-height: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #d9d3c7;
+    box-shadow: var(--shadow);
+  }
+  .office img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .office-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 28px;
+    text-align: center;
+    background: #f3f4f7;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    z-index: 4;
+  }
+  .office-error[hidden] { display: none; }
+  .hotspot {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 2px solid transparent;
+    background: transparent;
+    border-radius: 10px;
+    appearance: none;
+  }
+  .hotspot.dim {
+    background: rgba(243, 244, 247, 0.48);
+  }
+  .hotspot.selected {
+    border: 3px solid var(--focus);
+    background: rgba(91, 91, 214, 0.26);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.7);
+    z-index: 2;
+  }
+  @keyframes locate-pulse {
+    0% { background: rgba(91, 91, 214, 0.42); }
+    100% { background: rgba(91, 91, 214, 0.26); }
+  }
+  .hotspot.locate-pulse {
+    animation: locate-pulse 0.8s ease-out 1;
+  }
+  .locate-tip {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #eef0fb;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .locate-tip[hidden] { display: none; }
+  .hotspot.lit-edge {
+    border-color: rgba(42, 42, 48, 0.35);
+  }
+  .facts {
+    margin-top: 12px;
+    padding: 16px 18px;
+  }
+  .facts h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .facts dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin: 0;
+  }
+  .facts .wide { grid-column: 1 / -1; }
+  .facts dt {
+    font-size: 11px;
+    color: var(--faint);
+    margin-bottom: 2px;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text);
+    word-break: break-word;
+  }
+  .facts .paths { white-space: pre-wrap; word-break: break-all; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .status-pill i {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+  .org {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 16px;
+  }
+  .org-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .org-node {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 140px;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.03);
+  }
+  .org-node strong { display: block; font-size: 13px; }
+  .org-node span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .org-line {
+    width: 1px;
+    height: 18px;
+    background: #d5d8de;
+  }
+  .org-children {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    position: relative;
+    padding-top: 18px;
+  }
+  .org-children::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: #d5d8de;
+  }
+  .org-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .org-child .org-line { height: 18px; }
+  .next h2 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .next .caption {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .group-label {
+    margin: 14px 0 8px;
+    font-size: 12px;
+    color: var(--wait);
+    font-weight: 600;
+  }
+  .queue {
+    padding: 14px 14px 16px;
+  }
+  .queue-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .queue-title {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .tag-wait {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--wait-bg);
+    color: var(--wait);
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .queue-q {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .queue-wait {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .queue-path {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f5f6f8;
+    color: #4b5563;
+    font-size: 11px;
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .queue-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn {
+    min-height: 32px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #e3e5ea;
+    background: #fff;
+    color: #374151;
+    font-size: 12px;
+  }
+  .btn:hover { background: #f8f8fb; }
+  .btn-primary {
+    background: var(--btn);
+    border-color: var(--btn);
+    color: #fff;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #2a2a30; }
+  .btn-reject {
+    background: #fff;
+    border-color: #e8b4b4;
+    color: #b42318;
+  }
+  .btn-reject:hover { background: #fef6f6; }
+  .btn-reject[aria-pressed="true"] { background: #fdecea; }
+  .choice {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f5f6f8;
+  }
+  .choice[hidden] { display: none; }
+  .choice-record {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .choice-is-reject .choice-record { color: #b42318; }
+  .choice-note {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .notice {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f5f6f8;
+    color: var(--text);
+    font-size: 12px;
+  }
+  .notice[hidden] { display: none; }
+  @media (max-width: 980px) {
+    .shell {
+      display: flex;
+      flex-direction: column;
+    }
+    .metrics, .usage, .board-wrap, .next { grid-column: auto; grid-row: auto; }
+    .metrics { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 981px) and (max-width: 1180px) {
+    .metrics { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>团队管理看板</h1>
+        <p class="sub">数据截止 2026-11-26 19:37（Asia/Shanghai）。读不到的字段为「未知」。</p>
+      </div>
+      <div class="top-actions">
+        <span class="pill pill-wait">等你拍板 1</span>
+        <span class="pill">用量重置 12月2日 14:49</span>
+        <button type="button" class="btn-reset" id="reset-btn">重置视图</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <section class="metrics" aria-label="关键指标">
+        <article class="card metric">
+          <div class="metric-icon icon-wait" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M12 11v5"/></svg>
+          </div>
+          <div class="metric-value">1</div>
+          <div class="metric-label">等你拍板</div>
+          <p class="metric-detail">确认可接触名单与利益冲突边界，才能启动最小验证</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-icon icon-stuck" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16.5 7.5 18 6"/></svg>
+          </div>
+          <div class="metric-value">0</div>
+          <div class="metric-label">卡住的成员</div>
+          <p class="metric-detail">当前无人卡住</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-icon icon-overdue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <div class="metric-value">0</div>
+          <div class="metric-label">超期任务</div>
+          <p class="metric-detail">01-tasks 无超期</p>
+        </article>
+      </section>
+
+      <article class="card usage" aria-label="本周用量">
+        <div class="usage-head">
+          <div class="usage-num">17.4%</div>
+          <div class="usage-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </div>
+        </div>
+        <div class="usage-label">本周用量</div>
+        <div class="usage-bar" role="img" aria-label="本周用量 17.4%"><span></span></div>
+        <p class="usage-note">额度与计划内其他应用共用</p>
+      </article>
+
+      <div class="board-wrap">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="视图">
+            <button type="button" class="tab" role="tab" data-view="office" id="tab-office">办公室</button>
+            <button type="button" class="tab" role="tab" data-view="org" id="tab-org">组织图</button>
+            <button type="button" class="tab" role="tab" data-view="problems" id="tab-problems">只看问题</button>
+          </div>
+          <div class="chips" id="chips" hidden>
+            <button type="button" class="chip" data-filter="working" aria-pressed="false"><i class="dot dot-work"></i>工作中 1</button>
+            <button type="button" class="chip" data-filter="waiting" aria-pressed="false"><i class="dot dot-wait"></i>等你拍板 0</button>
+            <button type="button" class="chip" data-filter="stuck" aria-pressed="false"><i class="dot dot-stuck"></i>卡住 0</button>
+            <button type="button" class="chip" data-filter="idle" aria-pressed="false"><i class="dot dot-idle"></i>空闲 4</button>
+          </div>
+        </div>
+        <div id="board"></div>
+        <section class="card facts" id="facts" aria-live="polite"></section>
+      </div>
+
+      <section class="next" aria-label="下一步">
+        <h2>下一步</h2>
+        <p class="caption">按紧急程度排列。查看或确认不会对外发送或改职责。</p>
+        <div class="group-label">等你拍板 1</div>
+        <article class="card queue">
+          <div class="queue-head">
+            <div class="queue-title">启动最小验证</div>
+            <span class="tag-wait">等你拍板</span>
+          </div>
+          <p class="queue-q">确认可接触名单与利益冲突边界，才能启动最小验证。【需求验证｜ISTP】未经确认不对外联系。</p>
+          <p class="queue-wait">待确认，自 2026-11-26（Asia/Shanghai）起。</p>
+          <div class="queue-path">/workspace/team-files/99-archive/1126-选题假设卡第一轮/选题研究-选题假设卡-v1.md</div>
+          <div class="queue-actions">
+            <button type="button" class="btn" id="btn-view">查看</button>
+            <button type="button" class="btn btn-primary" id="btn-confirm" aria-pressed="false">确认</button>
+            <button type="button" class="btn btn-reject" id="btn-reject" aria-pressed="false">拒绝</button>
+          </div>
+          <div class="choice" id="queue-choice" hidden>
+            <div class="choice-record" id="queue-choice-label"></div>
+            <p class="choice-note">此操作不会真正发送或改职责。</p>
+          </div>
+          <div class="locate-tip" id="locate-notice" hidden></div>
+        </article>
+      </section>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var STATUS_LABEL = { working: "工作中", idle: "空闲", stuck: "卡住", waiting: "等待拍板" };
+  var STATUS_DOT = { working: "dot-work", idle: "dot-idle", stuck: "dot-stuck", waiting: "dot-wait" };
+  var BOTS = {
+    ceo: {
+      id: "ceo",
+      name: "幕僚长·CEO",
+      department: "CEO 办公室",
+      reportsTo: "CJ",
+      job: "统一接需求，拆解并分派，跟踪到交付；按组织架构新增、调整、合并 bot。",
+      status: "working",
+      task: "团队管理看板：接入真实数据",
+      artifact: "/workspace/team-files/01-tasks/1126-团队管理看板/幕僚长-团队管理看板-v1.md\n/workspace/team-files/01-tasks/1126-团队管理看板/幕僚长-团队管理看板-v2.html\n/workspace/team-files/01-tasks/1126-团队管理看板/幕僚长-团队管理看板-v2.md",
+      usageShare: "占本周 Grok Bot 用量 91%"
+    },
+    hr: {
+      id: "hr",
+      name: "【HR｜ISTJ】",
+      department: "决策与组织",
+      reportsTo: "幕僚长·CEO",
+      job: "按既定原则帮用户定岗，并提出调整建议。",
+      status: "idle",
+      task: "无进行中任务",
+      artifact: "未知",
+      usageShare: "占本周 Grok Bot 用量 2%"
+    },
+    eggbot: {
+      id: "eggbot",
+      name: "dr eggbot",
+      department: "决策与组织",
+      reportsTo: "幕僚长·CEO",
+      job: "设计并创建 bot。",
+      status: "idle",
+      task: "无进行中任务",
+      artifact: "未知",
+      usageShare: "占本周 Grok Bot 用量 3%"
+    },
+    topic: {
+      id: "topic",
+      name: "【选题研究｜INTP】",
+      department: "选题与验证",
+      reportsTo: "幕僚长·CEO",
+      job: "搜集并比较可行方向，产出可验证的选题假设，不替你拍板。",
+      status: "idle",
+      task: "无进行中任务",
+      artifact: "/workspace/team-files/99-archive/1126-选题假设卡第一轮/选题研究-选题假设卡-v1.md",
+      usageShare: "占本周 Grok Bot 用量 3%"
+    },
+    validate: {
+      id: "validate",
+      name: "【需求验证｜ISTP】",
+      department: "选题与验证",
+      reportsTo: "幕僚长·CEO",
+      job: "针对选题假设做最小验证，交出可核验的结果，不替你拍板。",
+      status: "idle",
+      task: "无进行中任务",
+      artifact: "未知",
+      usageShare: "占本周 Grok Bot 用量 1%"
+    }
+  };
+  var SEATS = [
+    { id: "cj", kind: "cj", left: "11.3%", top: "11.1%", width: "23%", height: "37.2%", label: "CJ 的办公室" },
+    { id: "ceo", kind: "bot", left: "60.2%", top: "11.1%", width: "28.9%", height: "37.2%", label: "幕僚长·CEO，工作中" },
+    { id: "hr", kind: "bot", left: "2.7%", top: "55.6%", width: "20.3%", height: "38.2%", label: "【HR｜ISTJ】，空闲" },
+    { id: "eggbot", kind: "bot", left: "25.4%", top: "55.6%", width: "21.5%", height: "38.2%", label: "dr eggbot，空闲" },
+    { id: "topic", kind: "bot", left: "51.2%", top: "52.8%", width: "14.8%", height: "17.4%", label: "【选题研究｜INTP】，空闲" },
+    { id: "topic", kind: "bot", left: "50.2%", top: "87.2%", width: "13.3%", height: "10.6%", label: "【选题研究｜INTP】，空闲" },
+    { id: "reserve-1", kind: "reserved", left: "55.5%", top: "69.4%", width: "13.3%", height: "17.4%", label: "预留空位，尚未定岗" },
+    { id: "reserve-1", kind: "reserved", left: "64.1%", top: "88.9%", width: "8.9%", height: "8.9%", label: "预留空位，尚未定岗" },
+    { id: "validate", kind: "bot", left: "68.4%", top: "52.8%", width: "14.1%", height: "20.1%", label: "【需求验证｜ISTP】，空闲" },
+    { id: "validate", kind: "bot", left: "73.6%", top: "87.2%", width: "13.6%", height: "10.6%", label: "【需求验证｜ISTP】，空闲" },
+    { id: "reserve-2", kind: "reserved", left: "84%", top: "56.9%", width: "14.3%", height: "23.6%", label: "预留空位，尚未定岗" },
+    { id: "reserve-2", kind: "reserved", left: "87.8%", top: "88.3%", width: "10%", height: "9.4%", label: "预留空位，尚未定岗" }
+  ];
+  var QUEUE = [
+    { id: "validate", title: "启动最小验证" }
+  ];
+  function queueSeatId(item) {
+    if (!item) return "validate";
+    return item.seat || item.bot || item.id || "validate";
+  }
+  function locateTargetName(seatId) {
+    var bot = BOTS[seatId];
+    return bot ? bot.name : seatId;
+  }
+  function filterHidesSeat(seatId, filter, view) {
+    if (view === "problems") return true;
+    if (filter === "all") return false;
+    var bot = BOTS[seatId];
+    if (!bot) return false;
+    return bot.status !== filter;
+  }
+  function pickHotspot(seatId) {
+    var nodes = document.querySelectorAll('.hotspot[data-id="' + seatId + '"]');
+    if (!nodes.length) return null;
+    var best = nodes[0];
+    var bestArea = 0;
+    for (var i = 0; i < nodes.length; i++) {
+      var r = nodes[i].getBoundingClientRect();
+      var area = r.width * r.height;
+      if (area > bestArea) {
+        bestArea = area;
+        best = nodes[i];
+      }
+    }
+    return best;
+  }
+  var OFFICE_SRC = "team-dashboard-office.png";
+  var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, choice: null, locate: null };
+
+  function isHighlighted(bot) {
+    if (state.view === "problems") return bot.status === "waiting" || bot.status === "stuck";
+    if (state.filter === "all") return true;
+    return bot.status === state.filter;
+  }
+  function seatIsLit(seat) {
+    if (seat.kind === "cj" || seat.kind === "reserved") {
+      return state.view !== "problems" && state.filter === "all";
+    }
+    var bot = BOTS[seat.id];
+    return bot ? isHighlighted(bot) : false;
+  }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderFacts() {
+    var el = document.getElementById("facts");
+    var id = state.selectedId;
+    var rows;
+    if (id === "cj") {
+      rows = [
+        ["名称", "CJ"],
+        ["位置", "CJ 办公室"],
+        ["说明", "这是 CJ 的办公室，团队向他汇报。办公室为空座位。"],
+        ["职责", "未知"],
+        ["当前任务", "未知"],
+        ["最新产物", "未知"]
+      ];
+    } else if (id === "reserve-1" || id === "reserve-2") {
+      rows = [
+        ["名称", "预留空位"],
+        ["说明", "预留空位，尚未定岗"],
+        ["职责", "未知"],
+        ["汇报对象", "未知"],
+        ["当前任务", "未知"],
+        ["最新产物", "未知"]
+      ];
+    } else {
+      var bot = BOTS[id];
+      if (!bot) { el.innerHTML = ""; return; }
+      rows = [
+        ["名称", bot.name],
+        ["部门", bot.department],
+        ["状态", null],
+        ["职责", bot.job],
+        ["汇报对象", bot.reportsTo],
+        ["当前任务", bot.task],
+        ["最新产物", bot.artifact],
+        ["本周用量占比", bot.usageShare]
+      ];
+    }
+    var html = "<h3>座位详情</h3><dl>";
+    rows.forEach(function (row) {
+      var label = row[0], value = row[1];
+      var wide = (label === "职责" || label === "最新产物" || label === "说明") ? ' class="wide"' : "";
+      html += "<div" + wide + "><dt>" + esc(label) + "</dt><dd>";
+      if (label === "状态") {
+        var bot = BOTS[id];
+        html += '<span class="status-pill"><i class="' + STATUS_DOT[bot.status] + '"></i>' + esc(STATUS_LABEL[bot.status]) + "</span>";
+      } else if (label === "最新产物") {
+        html += '<span class="paths">' + esc(value) + "</span>";
+      } else {
+        html += esc(value);
+      }
+      html += "</dd></div>";
+    });
+    html += "</dl>";
+    el.innerHTML = html;
+  }
+
+  function renderOffice() {
+    var html = '<div class="office" id="office">';
+    html += '<img id="office-bg" src="' + OFFICE_SRC + '" width="1280" height="720" alt="等距像素办公室：空置的 CJ 办公室、CEO 办公室、决策与组织两人、选题与验证两人及两个预留空位">';
+    html += '<div class="office-error" id="office-error" hidden>无法加载办公室图。请把 team-dashboard-office.png 和本 HTML 放在同一文件夹，再用 Chrome 或 Edge 打开。</div>';
+    SEATS.forEach(function (seat, index) {
+      var selected = state.selectedId === seat.id;
+      var lit = seatIsLit(seat);
+      var cls = "hotspot";
+      if (selected) cls += " selected";
+      if (selected && state.locate) cls += " locate-pulse";
+      if (!lit) cls += " dim";
+      if (lit && !selected && (state.view === "problems" || state.filter !== "all")) cls += " lit-edge";
+      html += '<button type="button" class="' + cls + '" data-id="' + esc(seat.id) + '" aria-pressed="' + (selected ? "true" : "false") + '" aria-label="' + esc(seat.label) + '" style="left:' + seat.left + ";top:" + seat.top + ";width:" + seat.width + ";height:" + seat.height + '"></button>';
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function renderOrg() {
+    function node(title, sub) {
+      return '<div class="org-node"><strong>' + esc(title) + "</strong><span>" + esc(sub) + "</span></div>";
+    }
+    var kids = [
+      ["【HR｜ISTJ】", "决策与组织"],
+      ["dr eggbot", "决策与组织"],
+      ["【选题研究｜INTP】", "选题与验证"],
+      ["【需求验证｜ISTP】", "选题与验证"]
+    ];
+    var html = '<div class="org"><div class="org-tree">';
+    html += node("CJ", "用户");
+    html += '<div class="org-line"></div>';
+    html += node("幕僚长·CEO", "CEO 办公室");
+    html += '<div class="org-line"></div>';
+    html += '<div class="org-children">';
+    kids.forEach(function (k) {
+      html += '<div class="org-child"><div class="org-line"></div>' + node(k[0], k[1]) + "</div>";
+    });
+    html += "</div></div></div>";
+    return html;
+  }
+
+
+  function bindOfficeImage() {
+    var img = document.getElementById("office-bg");
+    var err = document.getElementById("office-error");
+    if (!img || !err) return;
+    function showError() {
+      err.hidden = false;
+    }
+    function hideError() {
+      err.hidden = true;
+    }
+    img.addEventListener("error", showError);
+    img.addEventListener("load", hideError);
+    if (img.complete) {
+      if (img.naturalWidth === 0) showError();
+      else hideError();
+    }
+  }
+
+  function render() {
+    document.querySelectorAll(".tab").forEach(function (tab) {
+      tab.setAttribute("aria-selected", tab.getAttribute("data-view") === state.view ? "true" : "false");
+    });
+    var chips = document.getElementById("chips");
+    chips.hidden = state.view === "org";
+    document.querySelectorAll(".chip").forEach(function (chip) {
+      chip.setAttribute("aria-pressed", chip.getAttribute("data-filter") === state.filter ? "true" : "false");
+    });
+    var board = document.getElementById("board");
+    board.innerHTML = state.view === "org" ? renderOrg() : renderOffice();
+    renderFacts();
+    var rec = document.getElementById("queue-choice");
+    var recLabel = document.getElementById("queue-choice-label");
+    var btnConfirm = document.getElementById("btn-confirm");
+    var btnReject = document.getElementById("btn-reject");
+    if (state.choice) {
+      rec.hidden = false;
+      recLabel.textContent = "已选择「" + state.choice + "」";
+      rec.className = "choice" + (state.choice === "拒绝" ? " choice-is-reject" : " choice-is-confirm");
+    } else {
+      rec.hidden = true;
+      recLabel.textContent = "";
+      rec.className = "choice";
+    }
+    btnConfirm.setAttribute("aria-pressed", state.choice === "确认" ? "true" : "false");
+    btnReject.setAttribute("aria-pressed", state.choice === "拒绝" ? "true" : "false");
+    var locateEl = document.getElementById("locate-notice");
+    if (state.locate) {
+      locateEl.hidden = false;
+      locateEl.textContent = state.locate;
+    } else {
+      locateEl.hidden = true;
+      locateEl.textContent = "";
+    }
+    bindOfficeImage();
+  }
+
+  document.getElementById("board").addEventListener("click", function (e) {
+    var btn = e.target.closest(".hotspot");
+    if (!btn) return;
+    state.selectedId = btn.getAttribute("data-id");
+    state.notice = null;
+    if (state.locate && state.selectedId !== queueSeatId(QUEUE[0])) state.locate = null;
+    render();
+  });
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      state.view = tab.getAttribute("data-view");
+      state.notice = null;
+      render();
+    });
+  });
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var f = chip.getAttribute("data-filter");
+      state.filter = state.filter === f ? "all" : f;
+      state.notice = null;
+      render();
+    });
+  });
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    state.view = "office";
+    state.filter = "all";
+    state.selectedId = "ceo";
+    state.notice = null;
+    state.choice = null;
+    state.locate = null;
+    render();
+  });
+  document.getElementById("btn-view").addEventListener("click", function () {
+    var item = QUEUE[0];
+    var seatId = queueSeatId(item);
+    state.view = "office";
+    if (filterHidesSeat(seatId, state.filter, state.view)) state.filter = "all";
+    state.selectedId = seatId;
+    state.notice = "已定位到" + locateTargetName(seatId);
+    state.locate = "已定位到" + locateTargetName(seatId);
+    render();
+    var seatEl = pickHotspot(seatId);
+    if (seatEl && seatEl.scrollIntoView) {
+      seatEl.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  });
+  document.getElementById("btn-confirm").addEventListener("click", function () {
+    state.choice = "确认";
+    state.notice = "此操作不会真正发送或改职责。";
+    render();
+  });
+  document.getElementById("btn-reject").addEventListener("click", function () {
+    state.choice = "拒绝";
+    state.notice = "此操作不会真正发送或改职责。";
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
