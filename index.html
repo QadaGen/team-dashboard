@@ -839,11 +839,21 @@
 
   @media (max-width: 980px) {
     .shell {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto auto auto;
+      align-items: stretch;
     }
-    .metrics, .usage, .board-wrap, .next { grid-column: auto; grid-row: auto; }
-    .metrics { grid-template-columns: 1fr; }
+    .metrics {
+      display: contents;
+    }
+    .usage {
+      min-width: 0;
+    }
+    .board-wrap, .next {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
   }
   @media (min-width: 981px) and (max-width: 1180px) {
     .metrics { grid-template-columns: 1fr; }
@@ -1208,7 +1218,7 @@
     }
     return best;
   }
-  var OFFICE_SRC = "team-dashboard-office.png";
+  var OFFICE_SRC = "team-dashboard-office-v8.png";
   var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, locate: null, proposalOpen: false };
 
   function isHighlighted(bot) {
@@ -1289,7 +1299,7 @@
   function renderOffice() {
     var html = '<div class="office" id="office">';
     html += '<img id="office-bg" src="' + OFFICE_SRC + '" width="1280" height="720" alt="等距像素办公室：空置的 CJ 办公室、CEO 办公室、决策与组织两人、选题与验证两人及两个预留空位">';
-    html += '<div class="office-error" id="office-error" hidden>无法加载办公室图。请把 team-dashboard-office.png 和本 HTML 放在同一文件夹，再用 Chrome 或 Edge 打开。</div>';
+    html += '<div class="office-error" id="office-error" hidden>无法加载办公室图。请把 team-dashboard-office-v8.png 和本 HTML 放在同一文件夹，再用 Chrome 或 Edge 打开。</div>';
     SEATS.forEach(function (seat, index) {
       var selected = state.selectedId === seat.id;
       var lit = seatIsLit(seat);
