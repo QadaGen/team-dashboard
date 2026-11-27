@@ -3,7 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>团队管理看板</title>
+<!-- 打开或重新打开时校验同目录 version.json；内嵌版本须与其 version 字段一致。不一致则 location.replace 一次到带 v 参数的同一页；已带该远程版本参数则不再跳。不做定时刷新。 -->
+<script>
+(function () {
+  var DASHBOARD_VERSION = "2026-11-27-v9";
+  var VERSION_PARAM = "v";
+  function shouldReplace(embedded, remote, urlVersion) {
+    if (!remote || remote === embedded) return false;
+    if (urlVersion === remote) return false;
+    return true;
+  }
+  function currentUrlVersion() {
+    try {
+      return new URL(location.href).searchParams.get(VERSION_PARAM);
+    } catch (e) {
+      return null;
+    }
+  }
+  try {
+    fetch("version.json?_=" + Date.now(), { cache: "no-store" })
+      .then(function (res) {
+        if (!res || !res.ok) return null;
+        return res.json();
+      })
+      .then(function (data) {
+        var remote = data && data.version;
+        if (!shouldReplace(DASHBOARD_VERSION, remote, currentUrlVersion())) return;
+        var url = new URL(location.href);
+        url.searchParams.set(VERSION_PARAM, remote);
+        location.replace(url.toString());
+      })
+      .catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <style>
   :root {
     --bg: #f3f4f7;
