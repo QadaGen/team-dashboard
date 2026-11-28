@@ -10,7 +10,7 @@
 <!-- 打开或重新打开时校验同目录 version.json；内嵌版本须与其 version 字段一致。不一致则 location.replace 一次到带 v 参数的同一页；已带该远程版本参数则不再跳。不做定时刷新。 -->
 <script>
 (function () {
-  var DASHBOARD_VERSION = "2026-11-27-v9";
+  var DASHBOARD_VERSION = "2026-11-28-v10";
   var VERSION_PARAM = "v";
   function shouldReplace(embedded, remote, urlVersion) {
     if (!remote || remote === embedded) return false;
@@ -1209,7 +1209,8 @@
     }
   };
   var SEATS = [
-    { id: "cj", kind: "cj", left: "11.3%", top: "11.1%", width: "23%", height: "37.2%", label: "CJ 的办公室" },
+    { id: "cj", kind: "cj", left: "11.3%", top: "11.1%", width: "14.5%", height: "37.2%", label: "CJ 的座位" },
+    { id: "lias", kind: "cj", left: "25.8%", top: "11.1%", width: "19.1%", height: "37.2%", label: "Lias 的座位" },
     { id: "ceo", kind: "bot", left: "60.2%", top: "11.1%", width: "28.9%", height: "37.2%", label: "幕僚长·CEO，工作中" },
     { id: "hr", kind: "bot", left: "2.7%", top: "55.6%", width: "20.3%", height: "38.2%", label: "【HR｜ISTJ】，空闲" },
     { id: "eggbot", kind: "bot", left: "25.4%", top: "55.6%", width: "21.5%", height: "38.2%", label: "dr eggbot，空闲" },
@@ -1255,7 +1256,7 @@
     }
     return best;
   }
-  var OFFICE_SRC = "team-dashboard-office-v8.png";
+  var OFFICE_SRC = "team-dashboard-office-v10.png";
   var state = { view: "office", filter: "all", selectedId: "ceo", notice: null, locate: null, proposalOpen: false };
 
   function isHighlighted(bot) {
@@ -1286,10 +1287,16 @@
       rows = [
         ["名称", "CJ"],
         ["位置", "CJ 办公室"],
-        ["说明", "这是 CJ 的办公室，团队向他汇报。办公室为空座位。"],
+        ["说明", "这是 CJ 的办公室，团队向他汇报。座位为空。"],
         ["职责", "未知"],
         ["当前任务", "未知"],
         ["最新产物", "未知"]
+      ];
+    } else if (id === "lias") {
+      rows = [
+        ["名称", "Lias"],
+        ["位置", "CJ 办公室"],
+        ["说明", "座位为空。"]
       ];
     } else if (id === "reserve-1" || id === "reserve-2") {
       rows = [
@@ -1335,8 +1342,8 @@
 
   function renderOffice() {
     var html = '<div class="office" id="office">';
-    html += '<img id="office-bg" src="' + OFFICE_SRC + '" width="1280" height="720" alt="等距像素办公室：空置的 CJ 办公室、CEO 办公室、决策与组织两人、选题与验证两人及两个预留空位">';
-    html += '<div class="office-error" id="office-error" hidden>无法加载办公室图。请把 team-dashboard-office-v8.png 和本 HTML 放在同一文件夹，再用 Chrome 或 Edge 打开。</div>';
+    html += '<img id="office-bg" src="' + OFFICE_SRC + '" width="1280" height="720" alt="等距像素办公室：CJ 办公室内两个空置座位、CEO 办公室、决策与组织两人、选题与验证两人及两个预留空位">';
+    html += '<div class="office-error" id="office-error" hidden>无法加载办公室图。请把 team-dashboard-office-v10.png 和本 HTML 放在同一文件夹，再用 Chrome 或 Edge 打开。</div>';
     SEATS.forEach(function (seat, index) {
       var selected = state.selectedId === seat.id;
       var lit = seatIsLit(seat);
